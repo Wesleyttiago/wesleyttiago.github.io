@@ -163,25 +163,6 @@ const projects = {
   }
 };
 
-const filterButtons = [...document.querySelectorAll('[data-filter]')];
-const cards = [...document.querySelectorAll('[data-category]')];
-const filterStatus = document.getElementById('filter-status');
-
-function applyFilter(category) {
-  let count = 0;
-  for (const card of cards) {
-    card.hidden = category !== 'all' && !card.dataset.category.split(' ').includes(category);
-    if (!card.hidden) count++;
-  }
-  for (const filter of filterButtons) {
-    filter.setAttribute('aria-pressed', String(filter.dataset.filter === category));
-  }
-  filterStatus.textContent = `${count} ${count === 1 ? 'projeto' : 'projetos'}`;
-}
-for (const button of filterButtons) {
-  button.addEventListener('click', () => applyFilter(button.dataset.filter));
-}
-document.querySelector('.filter-bar').hidden = false;
 
 const dialog = document.getElementById('project-dialog');
 let dialogTrigger;
@@ -229,11 +210,12 @@ dialog.addEventListener('close', () => {
 const sections = [...document.querySelectorAll('.chapter, .contact')];
 const navLinks = [...document.querySelectorAll('.nav-level')];
 const progress = document.querySelector('.reading-progress');
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 let scheduled = false;
 function updateNavigation() {
   const position = window.scrollY;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.width = `${maxScroll > 0 ? Math.min(100, Math.max(0, position / maxScroll * 100)) : 0}%`;
+  progress.style.transform = `scaleX(${maxScroll > 0 ? Math.min(1, Math.max(0, position / maxScroll)) : 0})`;
   const threshold = window.innerHeight * 0.28;
   let current = sections[0]?.id;
   for (const section of sections) {
@@ -251,6 +233,15 @@ function updateNavigation() {
   const contactLink = document.querySelector('.header-contact');
   if (current === 'contato') contactLink?.setAttribute('aria-current', 'location');
   else contactLink?.removeAttribute('aria-current');
+  if (!motionPreference.matches) {
+    const hero = sections[0];
+    const advanced = document.getElementById('avancado');
+    const clamp = value => Math.max(0, Math.min(1, value));
+    const heroRect = hero.getBoundingClientRect();
+    const advancedRect = advanced.getBoundingClientRect();
+    hero.style.setProperty('--hero-scroll', clamp(-heroRect.top / Math.max(heroRect.height, 1)).toFixed(3));
+    advanced.style.setProperty('--chapter-scroll', clamp((window.innerHeight - advancedRect.top) / Math.max(advancedRect.height, 1)).toFixed(3));
+  }
   scheduled = false;
 }
 function scheduleNavigation() {
@@ -264,3 +255,37 @@ window.addEventListener('resize', scheduleNavigation);
 window.addEventListener('load', scheduleNavigation);
 updateNavigation();
 
+
+// Reveal content once as it enters the viewport; preserve keyboard navigation and reduced motion.
+const revealTargets = [...document.querySelectorAll('.section-heading > *, .journey-intro, .timeline li, .skills-line, .interface-card, .chapter-next, .helpdesk-copy, .helpdesk-visual, .stream-info, .stream-visual, .garimpo-head, .garimpo-feature > *, .parts-heading, .lab-part, .lab-heading, .compact-projects .project-card, .contact-grid > *')];
+let revealObserver;
+function reveal(element) {
+  element.classList.remove('reveal-pending');
+  element.classList.add('reveal-visible');
+  revealObserver?.unobserve(element);
+}
+function initReveal() {
+  revealObserver?.disconnect();
+  if (motionPreference.matches || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => { el.classList.remove('reveal-pending','reveal-visible'); });
+    return;
+  }
+  revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
+  }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+  revealTargets.forEach((el, i) => {
+    if (el.classList.contains('reveal-visible')) return;
+    el.dataset.reveal = el.matches('.helpdesk-copy,.stream-info,.journey-intro') ? 'left' : el.matches('.helpdesk-visual,.stream-visual') ? 'right' : 'up';
+    el.style.setProperty('--reveal-delay', (i % 3) * 65 + 'ms');
+    // Never hide content already in view or above it (deep links, restored scroll).
+    if (el.getBoundingClientRect().top < window.innerHeight * .94) return;
+    el.classList.add('reveal-pending');
+    revealObserver.observe(el);
+  });
+}
+document.addEventListener('focusin', event => {
+  const target = event.target.closest?.('[data-reveal].reveal-pending');
+  if (target) reveal(target);
+});
+motionPreference.addEventListener?.('change', () => { initReveal(); scheduleNavigation(); });
+initReveal();

@@ -19,17 +19,21 @@ As demonstrações e protótipos têm suas limitações descritas no próprio si
 
 - `index.html`: conteúdo semântico, projetos e contatos.
 - `style.css`: identidade visual, layouts responsivos e estados de interação.
-- `script.js`: filtros, detalhes dos projetos e navegação contextual.
+- `script.js`: animações de entrada por IntersectionObserver, progresso de leitura, movimento de rolagem e detalhes dos projetos.
 - `assets/`: imagens dos projetos e fontes locais.
 
 ## Desenvolvimento local
 
 Clone o repositório e abra `index.html` no navegador, ou execute `python -m http.server 8000` na raiz e acesse `http://localhost:8000`. Não há dependências de build.
 
+## Motion design
+
+Animações CSS e IntersectionObserver, sem bibliotecas externas. A abertura usa SVG decorativo; o movimento durante a rolagem usa requestAnimationFrame. A preferência por movimento reduzido é respeitada e o conteúdo permanece disponível sem JavaScript.
+
 ## Revisão antes de publicar
 
 - Conferir navegação por teclado, foco visível e fechamento dos diálogos.
-- Conferir filtros, links e imagens.
+- Conferir links, imagens e animações, inclusive com movimento reduzido.
 - Validar telas de 320, 768 e 1440 px.
 - Executar Lighthouse para avaliar acessibilidade, desempenho e SEO.
 - Confirmar informações de contato e descrições dos projetos.
