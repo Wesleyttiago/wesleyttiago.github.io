@@ -3,7 +3,7 @@
 const projects = {
   "aula": {
     "key": "aula",
-    "repo": "aula02",
+    "repo": "projeto-suspenso-1-exercicio-aula02",
     "title": "Cadastro de produto",
     "category": "Fundamentos",
     "filter": "fundamentos",
@@ -20,7 +20,7 @@ const projects = {
       "HTML como estrutura de uma página."
     ],
     "note": "Exercício de formulário, sem armazenamento de produtos ou backend.",
-    "source": "https://github.com/Wesleyttiago/aula02"
+    "source": "https://github.com/Wesleyttiago/projeto-suspenso-1-exercicio-aula02"
   },
   "ui": {
     "key": "ui",
@@ -212,7 +212,7 @@ if (typeof dialog.showModal === 'function') {
       document.body.classList.add('dialog-open');
     });
   }
-  for (const fallback of document.querySelectorAll('.source-fallback')) fallback.hidden = true;
+  // Keep source links visible: direct access to code is useful to recruiters.
 }
 document.getElementById('dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
@@ -241,13 +241,16 @@ function updateNavigation() {
   }
   if (maxScroll > 0 && position >= maxScroll - 2) current = sections.at(-1)?.id;
   document.body.dataset.stage = current;
-  const activeChapter = current === 'contato' ? 'avancado' : current;
+  const activeChapter = current;
   for (const link of navLinks) {
     const active = link.getAttribute('href') === '#' + activeChapter;
     link.classList.toggle('active', active);
     if (active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
+  const contactLink = document.querySelector('.header-contact');
+  if (current === 'contato') contactLink?.setAttribute('aria-current', 'location');
+  else contactLink?.removeAttribute('aria-current');
   scheduled = false;
 }
 function scheduleNavigation() {

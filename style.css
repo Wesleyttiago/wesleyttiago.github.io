@@ -104,3 +104,34 @@ dialog::backdrop{background:#07151bd1;backdrop-filter:blur(6px)}.dialog-top{disp
 @media(max-width:760px){.helpdesk-showcase{grid-template-columns:1fr;gap:30px;margin-top:32px;padding:26px 21px;border-radius:14px}.helpdesk-copy h3{font-size:39px}.helpdesk-copy>p:not(.study-note){font-size:14px}.helpdesk-copy .study-note{font-size:11px}.helpdesk-copy .button{padding-inline:16px;font-size:13px}.helpdesk-visual img{aspect-ratio:1.5}.helpdesk-visual figcaption{padding:17px}.helpdesk-visual figcaption strong{font-size:19px}.helpdesk-visual figcaption>span:last-child{right:17px;top:21px}.helpdesk-learning{padding:13px 12px;gap:5px}.helpdesk-learning>span{font-size:7px}.helpdesk-learning strong{font-size:9px}.helpdesk-learning>i{font-size:12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.interface-card:hover,.project-card:hover,.button:hover,.blog-preview:hover img{transform:none}}
 
+
+/* Professional presentation: consistent typography, clearer hierarchy and accessible navigation. */
+.simple{font-family:'DM Sans',Arial,sans-serif}
+.hero-grid{grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,80px)}
+.hero-grid h1{font-size:clamp(66px,8.5vw,112px);margin-bottom:24px}
+.hero-intro{font-size:clamp(25px,3vw,36px);font-weight:600;max-width:20ch;line-height:1.2}
+.hero-description{max-width:52ch;font-size:17px}
+.simple .button{border-radius:8px}
+.featured-hero{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 48px #2028270d}
+.hero-preview{display:block;margin-top:18px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#edf1e8}
+.hero-preview img{aspect-ratio:1.75;object-fit:cover;object-position:top}
+.featured-hero h2{font-size:32px;margin:22px 0 10px;font-weight:650}
+.featured-hero .note-footer{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.header-projects{font-size:13px;font-weight:650;white-space:nowrap}
+.header-projects:hover,.header-contact:hover{text-decoration:underline;text-underline-offset:4px}
+.site-header nav{gap:clamp(14px,2vw,30px)}
+.helpdesk-showcase{margin-top:0;margin-bottom:44px}
+.stream-visual{transform:none}
+.project-card,.interface-card,.stream-visual,.helpdesk-visual{min-width:0}
+.card-meta,.card-tags li,.project-tags li,.part-state,.helpdesk-copy .study-note,.interface-body .project-note{font-size:12px}
+.card-actions a,.card-actions button,.filter-bar button,.text-link{min-height:44px;display:inline-flex;align-items:center}
+.part-links a{padding-block:8px}
+.card-topline .eyebrow,.garimpo-head .eyebrow,.helpdesk-copy .eyebrow{font-size:11px}
+.project-card h4{margin-top:16px}
+.card-actions{gap:12px}
+.contact-social a{display:inline-flex;align-items:center;min-height:44px}
+.site-header :focus-visible{outline-offset:3px}
+@media(max-width:1050px){.site-header{gap:14px}.hero-grid h1{font-size:clamp(65px,9vw,98px)}}
+@media(max-width:760px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 0}.hero-grid h1{font-size:clamp(60px,16vw,94px)}.featured-hero{padding:18px}.header-projects{margin-top:5px;margin-left:auto;font-size:12px}.site-header{gap:12px}.site-header nav{gap:10px}.nav-level{min-height:44px}.helpdesk-showcase{margin-bottom:32px}.hero-description{font-size:16px}.card-actions a,.card-actions button{min-height:44px}}
+@media(max-width:360px){.container{padding-inline:16px}.site-header{padding-inline:16px}.site-header nav{left:16px;right:16px}.nav-level>span{display:none}.featured-hero .note-footer{flex-wrap:wrap}.header-contact{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.hero-preview img{transition:none}}
